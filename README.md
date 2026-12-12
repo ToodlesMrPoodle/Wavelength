@@ -4,13 +4,13 @@ A native iOS music player for the audio files you already own. Import songs from
 
 Built with **Swift**, **SwiftUI**, **SwiftData** and **AVFoundation**.
 
-<!-- Screenshots: add images to a docs/ folder and reference them here, e.g.
 <p>
-  <img src="docs/library.png" width="250">
-  <img src="docs/player.png" width="250">
-  <img src="docs/queue.png" width="250">
+  <img src="docs/library.png" width="250" alt="Library">
+  <img src="docs/player.png" width="250" alt="Now Playing">
+  <img src="docs/queue.png" width="250" alt="Up Next queue">
 </p>
--->
+
+<sub>Screenshots use generated demo tracks and artwork; the artists and albums are fictional.</sub>
 
 ## Features
 
