@@ -2,54 +2,95 @@
 //  ContentView.swift
 //  Wavelength
 //
-//  Created by Touyengkong Yang on 2/20/26.
+//  Created by Touyengkong Yang on 2/22/26.
 //
-
 import SwiftUI
 import SwiftData
+import AVFoundation
 
 struct ContentView: View {
+    @StateObject private var audioManager = AudioPlayerManager()
     @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
-
+    @Query private var existingTracks: [Track]
+    
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
+        TabView {
+            LibraryView(audioManager: audioManager)
+                .tabItem {
+                    Label("Library", systemImage: "music.note.list")
                 }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
+            
+            PlaylistsView(audioManager: audioManager)
+                .tabItem {
+                    Label("Playlists", systemImage: "list.star")
                 }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
+            
+            PlayerView(manager: audioManager)
+                .tabItem {
+                    Label("Now Playing", systemImage: "play.circle")
                 }
-            }
-        } detail: {
-            Text("Select an item")
+        }
+        .onAppear {
+            scanDocumentsForTracks()
         }
     }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+    
+    private func scanDocumentsForTracks() {
+        let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let supportedExtensions = ["mp3", "m4a", "aac", "wav", "aiff", "aif", "caf"]
+        
+        guard let files = try? FileManager.default.contentsOfDirectory(
+            at: documentsURL,
+            includingPropertiesForKeys: nil
+        ) else { return }
+        
+        let existingFileNames = Set(existingTracks.map { $0.fileName })
+        
+        for fileURL in files {
+            let ext = fileURL.pathExtension.lowercased()
+            guard supportedExtensions.contains(ext) else { continue }
+            guard !existingFileNames.contains(fileURL.lastPathComponent) else { continue }
+            
+            Task {
+                do {
+                    let asset = AVURLAsset(url: fileURL)
+                    var title = fileURL.deletingPathExtension().lastPathComponent
+                    var artist = "Unknown Artist"
+                    var album = "Unknown Album"
+                    var duration = 0.0
+                    
+                    let durationValue = try await asset.load(.duration)
+                    duration = CMTimeGetSeconds(durationValue)
+                    
+                    let metadata = try await asset.load(.commonMetadata)
+                    for item in metadata {
+                        let value = try await item.load(.value)
+                        switch item.commonKey {
+                        case .commonKeyTitle:
+                            if let t = value as? String { title = t }
+                        case .commonKeyArtist:
+                            if let a = value as? String { artist = a }
+                        case .commonKeyAlbumName:
+                            if let a = value as? String { album = a }
+                        default: break
+                        }
+                    }
+                    
+                    let track = Track(
+                        title: title,
+                        artist: artist,
+                        album: album,
+                        fileName: fileURL.lastPathComponent,
+                        duration: duration
+                    )
+                    
+                    await MainActor.run {
+                        modelContext.insert(track)
+                        try? modelContext.save()
+                    }
+                } catch {
+                    print("Failed to scan \(fileURL.lastPathComponent): \(error)")
+                }
             }
         }
     }
@@ -57,5 +98,4 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
 }

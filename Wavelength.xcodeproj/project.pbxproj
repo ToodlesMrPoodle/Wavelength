@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		25ED919A2F4BACF000B5E441 /* AudioKit in Frameworks */ = {isa = PBXBuildFile; productRef = 25ED91992F4BACF000B5E441 /* AudioKit */; };
+		25ED919D2F4BAD3500B5E441 /* AudioKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 25ED919C2F4BAD3500B5E441 /* AudioKitUI */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		25FC252C2F49688B00DFB16B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -65,6 +70,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				25ED919D2F4BAD3500B5E441 /* AudioKitUI in Frameworks */,
+				25ED919A2F4BACF000B5E441 /* AudioKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -125,6 +132,8 @@
 			);
 			name = Wavelength;
 			packageProductDependencies = (
+				25ED91992F4BACF000B5E441 /* AudioKit */,
+				25ED919C2F4BAD3500B5E441 /* AudioKitUI */,
 			);
 			productName = Wavelength;
 			productReference = 25FC251A2F49688900DFB16B /* Wavelength.app */;
@@ -208,6 +217,10 @@
 			);
 			mainGroup = 25FC25112F49688900DFB16B;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				25ED91982F4BACF000B5E441 /* XCRemoteSwiftPackageReference "AudioKit" */,
+				25ED919B2F4BAD3500B5E441 /* XCRemoteSwiftPackageReference "AudioKitUI" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 25FC251B2F49688900DFB16B /* Products */;
 			projectDirPath = "";
@@ -288,8 +301,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Wavelength/Wavelength.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MB4P45L6N9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Wavelength/Info.plist;
@@ -303,8 +318,9 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = Wavelength.Wavelength;
+				PRODUCT_BUNDLE_IDENTIFIER = Wavelength;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -321,8 +337,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Wavelength/Wavelength.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MB4P45L6N9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Wavelength/Info.plist;
@@ -336,8 +354,9 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = Wavelength.Wavelength;
+				PRODUCT_BUNDLE_IDENTIFIER = Wavelength;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -587,6 +606,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		25ED91982F4BACF000B5E441 /* XCRemoteSwiftPackageReference "AudioKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AudioKit/AudioKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.6.5;
+			};
+		};
+		25ED919B2F4BAD3500B5E441 /* XCRemoteSwiftPackageReference "AudioKitUI" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AudioKit/AudioKitUI";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.3.7;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		25ED91992F4BACF000B5E441 /* AudioKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 25ED91982F4BACF000B5E441 /* XCRemoteSwiftPackageReference "AudioKit" */;
+			productName = AudioKit;
+		};
+		25ED919C2F4BAD3500B5E441 /* AudioKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 25ED919B2F4BAD3500B5E441 /* XCRemoteSwiftPackageReference "AudioKitUI" */;
+			productName = AudioKitUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 25FC25122F49688900DFB16B /* Project object */;
 }

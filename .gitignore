@@ -1,0 +1,18 @@
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.xcscmblueprint
+
+# macOS
+.DS_Store
+
+# Never commit music files
+*.mp3
+*.m4a
+*.aac
+*.wav
+*.aiff
+*.aif
+*.caf
